@@ -1,3 +1,5 @@
+"""Database models for the role-based news publishing application."""
+
 import secrets
 
 from django.contrib.auth.models import Group, User
