@@ -1,0 +1,27 @@
+name: Docker check
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t newsroom-capstone .
+
+      - name: Run container
+        run: docker run -d --name newsroom -p 8000:8000 newsroom-capstone
+
+      - name: Wait for Django
+        run: sleep 12
+
+      - name: Smoke test homepage
+        run: curl --fail http://127.0.0.1:8000/
+
