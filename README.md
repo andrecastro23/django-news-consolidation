@@ -13,7 +13,7 @@ Django REST Framework API endpoints, token authentication, and automated tests.
 - Editor: approve, edit, and delete articles; create, edit, and delete
   newsletters; and create publishers.
 
-## Run locally
+## Run locally with venv
 
 ```bash
 python3 -m venv .venv
@@ -24,6 +24,61 @@ python manage.py runserver
 ```
 
 Open `http://127.0.0.1:8000/`.
+
+The project defaults to MariaDB/MySQL settings. Set these environment variables
+before running against MariaDB:
+
+```bash
+export MYSQL_DATABASE=news_app_db
+export MYSQL_USER=news_app_user
+export MYSQL_PASSWORD=your_password_here
+export MYSQL_HOST=127.0.0.1
+export MYSQL_PORT=3306
+```
+
+For local development without MariaDB, use SQLite:
+
+```bash
+export DJANGO_USE_SQLITE=1
+python manage.py migrate
+python manage.py runserver
+```
+
+## Run with Docker
+
+Build the image:
+
+```bash
+docker build -t newsroom-capstone .
+```
+
+Run the container:
+
+```bash
+docker run --rm -p 8000:8000 newsroom-capstone
+```
+
+Open `http://127.0.0.1:8000/`.
+
+The Dockerfile sets `DJANGO_USE_SQLITE=1` so the container can run without
+needing a separate database container.
+
+## Documentation
+
+Generated Sphinx documentation is included in:
+
+```text
+docs/_build/html/index.html
+```
+
+To rebuild it:
+
+```bash
+source .venv/bin/activate
+cd docs
+make clean
+make html
+```
 
 ## Verify
 
@@ -41,3 +96,4 @@ DJANGO_USE_SQLITE=1 python manage.py test
 - `DJANGO_USE_SQLITE=1` switches to SQLite for local tests when a MariaDB
   server is not available.
 - API usage is documented in `docs/api_usage.md`.
+- Do not commit real passwords, access tokens, or private `.env` files.
