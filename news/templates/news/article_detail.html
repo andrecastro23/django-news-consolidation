@@ -1,0 +1,15 @@
+{% extends 'news/base.html' %}
+
+{% block content %}
+<article class="panel">
+    <p class="muted">
+        {% if article.publisher %}{{ article.publisher.name }}{% else %}Independent{% endif %}
+        · {{ article.author.username }}
+    </p>
+    <h1>{{ article.title }}</h1>
+    {% if not article.approved %}
+        <p class="status">Pending approval</p>
+    {% endif %}
+    <p>{{ article.content|linebreaks }}</p>
+</article>
+{% endblock %}

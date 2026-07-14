@@ -1,0 +1,32 @@
+{% extends 'news/base.html' %}
+
+{% block content %}
+<h1>Newsletters</h1>
+{% if user.profile.role == 'journalist' or user.profile.role == 'editor' %}
+    <p><a class="button" href="{% url 'newsletter-create' %}">Create newsletter</a></p>
+{% endif %}
+{% for newsletter in newsletters %}
+    <section class="panel">
+        <h2>{{ newsletter.title }}</h2>
+        <p class="muted">
+            {% if newsletter.publisher %}{{ newsletter.publisher.name }}{% else %}Independent{% endif %}
+        </p>
+        <p>{{ newsletter.description }}</p>
+        {% if user.profile.role == 'journalist' or user.profile.role == 'editor' %}
+            <p>
+                <a href="{% url 'newsletter-update' newsletter.pk %}">Edit</a>
+                <a href="{% url 'newsletter-delete' newsletter.pk %}">Delete</a>
+            </p>
+        {% endif %}
+        {% if user.profile.role == 'reader' %}
+            {% if user in newsletter.subscribers.all %}
+                <a class="button secondary" href="{% url 'newsletter-unsubscribe' newsletter.pk %}">Unsubscribe</a>
+            {% else %}
+                <a class="button" href="{% url 'newsletter-subscribe' newsletter.pk %}">Subscribe</a>
+            {% endif %}
+        {% endif %}
+    </section>
+{% empty %}
+    <p>No newsletters exist yet.</p>
+{% endfor %}
+{% endblock %}

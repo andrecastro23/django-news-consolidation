@@ -1,0 +1,37 @@
+{% extends 'news/base.html' %}
+
+{% block content %}
+<h1>Subscriptions</h1>
+
+<section class="panel">
+    <h2>Publishers</h2>
+    {% for publisher in publishers %}
+        <div class="row">
+            <span>{{ publisher.name }}</span>
+            {% if user in publisher.subscribers.all %}
+                <a class="button secondary" href="{% url 'publisher-unsubscribe' publisher.pk %}">Unsubscribe</a>
+            {% else %}
+                <a class="button" href="{% url 'publisher-subscribe' publisher.pk %}">Subscribe</a>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No publishers exist yet.</p>
+    {% endfor %}
+</section>
+
+<section class="panel">
+    <h2>Journalists</h2>
+    {% for journalist in journalists %}
+        <div class="row">
+            <span>{{ journalist.username }}</span>
+            {% if journalist in user.profile.subscribed_journalists.all %}
+                <a class="button secondary" href="{% url 'journalist-unsubscribe' journalist.pk %}">Unsubscribe</a>
+            {% else %}
+                <a class="button" href="{% url 'journalist-subscribe' journalist.pk %}">Subscribe</a>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No journalists exist yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

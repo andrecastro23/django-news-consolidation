@@ -1,0 +1,20 @@
+{% extends 'news/base.html' %}
+
+{% block content %}
+<h1>Published articles</h1>
+<section class="grid">
+    {% for article in articles %}
+        <article class="card">
+            <h2>{{ article.title }}</h2>
+            <p class="muted">
+                {% if article.publisher %}{{ article.publisher.name }}{% else %}Independent{% endif %}
+                · {{ article.author.username }}
+            </p>
+            <p>{{ article.content|truncatewords:28 }}</p>
+            <a class="button" href="{% url 'article-detail' article.pk %}">Read</a>
+        </article>
+    {% empty %}
+        <p>No articles are available.</p>
+    {% endfor %}
+</section>
+{% endblock %}

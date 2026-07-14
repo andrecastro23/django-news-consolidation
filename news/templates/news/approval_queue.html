@@ -1,0 +1,20 @@
+{% extends 'news/base.html' %}
+
+{% block content %}
+<h1>Approval queue</h1>
+{% for article in articles %}
+    <div class="row">
+        <span>
+            {{ article.title }} by {{ article.author.username }}
+            {% if article.publisher %}({{ article.publisher.name }}){% else %}(Independent){% endif %}
+        </span>
+        <span>
+            <a href="{% url 'article-approve' article.pk %}">Review</a>
+            <a href="{% url 'editor-article-update' article.pk %}">Edit</a>
+            <a href="{% url 'editor-article-delete' article.pk %}">Delete</a>
+        </span>
+    </div>
+{% empty %}
+    <p>No articles need approval.</p>
+{% endfor %}
+{% endblock %}

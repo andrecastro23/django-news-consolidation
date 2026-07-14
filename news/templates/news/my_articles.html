@@ -1,0 +1,17 @@
+{% extends 'news/base.html' %}
+
+{% block content %}
+<h1>My articles</h1>
+{% for article in articles %}
+    <div class="row">
+        <span>{{ article.title }} - {% if article.approved %}approved{% else %}pending{% endif %}</span>
+        <span>
+            <a href="{% url 'article-detail' article.pk %}">View</a>
+            <a href="{% url 'article-update' article.pk %}">Edit</a>
+            <a href="{% url 'article-delete' article.pk %}">Delete</a>
+        </span>
+    </div>
+{% empty %}
+    <p>You have not written any articles.</p>
+{% endfor %}
+{% endblock %}
